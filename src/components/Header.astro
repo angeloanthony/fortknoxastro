@@ -20,6 +20,8 @@
 // The class names (menu-toggle, its three <span> bars, the .active state) are
 // unchanged, so all existing CSS continues to apply with no style edits.
 
+import { BUSINESS } from "../data/business";
+
 export interface NavLink {
   href: string;
   label: string;
@@ -50,6 +52,22 @@ const allLinks = [...navLinks, ...extraNavLinks];
      HEADER — NAP in header (Pillar 1)
 ═══════════════════════════════════════════ -->
 <header class="header">
+  <!-- Top strip: Google review badge. No rating figures on purpose. -->
+  <div class="fk-topbar">
+    <div class="container fk-topbar__inner">
+      <a
+        class="fk-gbadge"
+        href={BUSINESS.googleWriteReview}
+        target="_blank"
+        rel="noopener"
+        aria-label="Review us on Google (opens in a new tab)"
+      >
+        <span class="fk-gbadge__stars" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+        <span class="fk-gbadge__text">Review us on Google</span>
+      </a>
+    </div>
+  </div>
+
   <div class="container">
     <div class="header-content">
       <a href="/">
@@ -78,3 +96,116 @@ const allLinks = [...navLinks, ...extraNavLinks];
     </div>
   </div>
 </header>
+
+<style>
+  /* ── Google review badge (top strip) ─────────────────────────────────────
+     A thin dark-metal strip above the wood nav row, echoing the header's
+     metal bottom edge. Classes are fk-* and Astro-scoped to this component. */
+  .fk-topbar {
+    background: var(--dark-bg);
+    border-bottom: 2px solid var(--metal-dark);
+    box-shadow: inset 0 -1px 0 rgba(218, 165, 32, 0.25);
+  }
+  .fk-topbar__inner {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-height: 30px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .fk-gbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 12px;
+    border: 1px solid rgba(218, 165, 32, 0.55);
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .fk-gbadge:hover,
+  .fk-gbadge:focus-visible {
+    border-color: var(--accent-color);
+    background-color: rgba(218, 165, 32, 0.14);
+    color: #fff;
+  }
+  .fk-gbadge:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+  .fk-gbadge__text {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .fk-gbadge:hover .fk-gbadge__text,
+  .fk-gbadge:focus-visible .fk-gbadge__text {
+    text-decoration-color: var(--accent-color);
+  }
+
+  .fk-gbadge__stars {
+    display: inline-flex;
+    gap: 1px;
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  .fk-gbadge__stars i {
+    display: inline-block;
+    font-style: normal;
+    color: var(--accent-color);
+  }
+
+  /* Stars chase left-to-right 3 times on load (finishes by ~4.6s), and replay
+     once on hover/focus. The hover keyframes have a different name so the
+     animation restarts every time. */
+  @media (prefers-reduced-motion: no-preference) {
+    .fk-gbadge__stars i {
+      animation: fk-gbadge-chase 1.2s ease-in-out 0.5s 3 both;
+    }
+    .fk-gbadge:hover .fk-gbadge__stars i,
+    .fk-gbadge:focus-visible .fk-gbadge__stars i {
+      animation: fk-gbadge-chase-again 0.9s ease-in-out 0s 1 both;
+    }
+    .fk-gbadge__stars i:nth-child(2) { animation-delay: 0.62s; }
+    .fk-gbadge__stars i:nth-child(3) { animation-delay: 0.74s; }
+    .fk-gbadge__stars i:nth-child(4) { animation-delay: 0.86s; }
+    .fk-gbadge__stars i:nth-child(5) { animation-delay: 0.98s; }
+    .fk-gbadge:hover .fk-gbadge__stars i:nth-child(2),
+    .fk-gbadge:focus-visible .fk-gbadge__stars i:nth-child(2) { animation-delay: 0.08s; }
+    .fk-gbadge:hover .fk-gbadge__stars i:nth-child(3),
+    .fk-gbadge:focus-visible .fk-gbadge__stars i:nth-child(3) { animation-delay: 0.16s; }
+    .fk-gbadge:hover .fk-gbadge__stars i:nth-child(4),
+    .fk-gbadge:focus-visible .fk-gbadge__stars i:nth-child(4) { animation-delay: 0.24s; }
+    .fk-gbadge:hover .fk-gbadge__stars i:nth-child(5),
+    .fk-gbadge:focus-visible .fk-gbadge__stars i:nth-child(5) { animation-delay: 0.32s; }
+  }
+  @keyframes fk-gbadge-chase {
+    0%       { opacity: 0.35; transform: scale(1); text-shadow: none; }
+    35%      { opacity: 1; transform: scale(1.35); color: #FFD700; text-shadow: 0 0 6px rgba(255, 215, 0, 0.9); }
+    70%, 100% { opacity: 1; transform: scale(1); text-shadow: none; }
+  }
+  @keyframes fk-gbadge-chase-again {
+    0%       { opacity: 0.35; transform: scale(1); text-shadow: none; }
+    35%      { opacity: 1; transform: scale(1.35); color: #FFD700; text-shadow: 0 0 6px rgba(255, 215, 0, 0.9); }
+    70%, 100% { opacity: 1; transform: scale(1); text-shadow: none; }
+  }
+
+  /* Phones: the logo hangs over the strip's left edge and the fixed hamburger
+     over its right edge, so the badge sits centred between them. */
+  @media (max-width: 768px) {
+    .fk-topbar__inner { justify-content: center; }
+    .fk-gbadge { font-size: 0.66rem; gap: 6px; padding: 2px 10px; letter-spacing: 0.04em; }
+    .fk-gbadge__stars { font-size: 0.78rem; }
+  }
+</style>

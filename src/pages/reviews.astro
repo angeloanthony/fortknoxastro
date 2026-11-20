@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GoogleReviewButton from "../components/GoogleReviewButton.astro";
 ---
 <BaseLayout active="/reviews" footerTagline="Your LOCAL source for shipping containers and secure storage serving the Uintah Basin! 📦🏔️">
   <Fragment slot="head">
@@ -585,13 +586,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div class="leave-review-body">
           <p>Have you rented from Fort Knox Self Storage? Your review helps other Uintah Basin families find secure, honest storage. It only takes a minute!</p>
 
+          <!-- Google gets the animated button; the other platforms stay below. -->
+          <div style="margin: 8px 0 4px;">
+            <GoogleReviewButton prompt="Most Uintah Basin folks look us up on Google first." />
+          </div>
+
           <div class="review-platform-grid">
-            <a href="https://www.google.com/maps?cid=12789026406975244841&action=write-review"
-               target="_blank" rel="noopener"
-               class="btn btn-secondary"
-               style="font-family: 'Montserrat', sans-serif; text-align: center;">
-              ⭐ Google
-            </a>
             <a href="https://www.facebook.com/profile.php?id=100086379014007"
                target="_blank" rel="noopener"
                class="btn btn-secondary"

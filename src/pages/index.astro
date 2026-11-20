@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GoogleReviewButton from "../components/GoogleReviewButton.astro";
 ---
 <BaseLayout active="/">
   <Fragment slot="head">
@@ -508,6 +509,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         See All Frequently Asked Questions →
       </a>
 
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       LEAVE A GOOGLE REVIEW — animated button
+  ═══════════════════════════════════════════ -->
+  <section style="padding: 36px 0 40px; background: #FFF8DC url('https://www.transparenttextures.com/patterns/wood-pattern.png'); background-size: 400px; border-top: 4px solid var(--primary-dark); border-bottom: 4px solid var(--primary-dark);" aria-label="Leave a Google review">
+    <div class="container">
+      <GoogleReviewButton />
     </div>
   </section>
 
